@@ -1,0 +1,86 @@
+/* @theme dev-machine */
+
+/*
+ * Dev Marp theme.
+ * Extends the built-in `gaia` theme and recolors it to an earthy warm terminal
+ * palette.
+ */
+
+@import 'gaia';
+
+section {
+  /* Palette */
+  --dm-bg:          #1c1a17;   /* warm near-black slide background */
+  --dm-panel:       #2a2622;   /* raised warm panel               */
+  --dm-code-bg:     #14100d;   /* code block background           */
+  --dm-text:        #ece4d8;   /* warm off-white body text        */
+  --dm-muted:       #8a7f6d;   /* comments / de-emphasis          */
+
+  --dm-terracotta:  #cf5f36;   --dm-brick:      #cf5340;
+  --dm-burnt-orange:#d78a4e;   --dm-copper:     #cc8e35;
+  --dm-amber:       #e0b84f;   --dm-goldenrod:  #d4a017;
+  --dm-wheat:       #c9a66b;   --dm-tan:        #d9a05b;
+  --dm-sienna:      #bf7b54;   --dm-olive:      #8a9a5b;
+  --dm-moss:        #7d9b3a;   --dm-sage:       #a3b18a;
+  --dm-teal:        #4d9d94;   --dm-steel:      #5a8ca8;
+  --dm-sky:         #7ba8c4;   --dm-periwinkle: #6f7fb0;
+  --dm-amethyst:    #8f6fb0;   --dm-mauve:      #a67ca0;
+  --dm-wisteria:    #9a86c0;
+
+  /* Map gaia's theme hooks onto the palette */
+  --color-background:        var(--dm-bg);
+  --color-foreground:        var(--dm-text);
+  --color-highlight:         var(--dm-terracotta);   /* links, heading **strong** */
+  --color-dimmed:            var(--dm-wheat);        /* inline code, footer, pagination */
+  --color-background-stripe: rgba(207, 95, 54, .12); /* terracotta @ 12% — table zebra */
+}
+
+/* Inverted slide — <!-- _class: invert --> : dark text on a light warm panel */
+section.invert {
+  --color-background: var(--dm-text);
+  --color-foreground: var(--dm-panel);
+  --color-highlight:  #b5502a;   /* deeper terracotta for contrast on light */
+  --color-dimmed:     #7a6f5d;
+}
+
+/* Structural accents */
+h1         { color: var(--dm-terracotta); }
+h2         { color: var(--dm-amber); border-bottom: 2px solid var(--dm-copper); padding-bottom: .2em; }
+h3         { color: var(--dm-teal); }
+h4, h5, h6 { color: var(--dm-sienna); }
+
+a          { color: var(--dm-sky); }
+em, strong { color: var(--dm-amethyst); font-style: normal; }
+
+ul > li::marker { color: var(--dm-goldenrod); }
+ol > li::marker { color: var(--dm-teal); }
+
+blockquote { border-left: 4px solid var(--dm-amethyst); }
+blockquote::before, blockquote::after { color: var(--dm-amethyst); }
+
+table thead th { background: var(--dm-copper); color: var(--dm-bg); }
+
+/*
+ * Code blocks.
+ */
+pre      { background: var(--dm-code-bg); }
+pre code { color: var(--dm-text); }   /* untokenized code */
+
+.hljs-comment, .hljs-quote                                   { color: var(--dm-muted); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal             { color: var(--dm-terracotta); }
+.hljs-operator, .hljs-punctuation                            { color: var(--dm-sienna); }
+.hljs-name, .hljs-tag, .hljs-deletion                        { color: var(--dm-brick); }
+.hljs-string, .hljs-char, .hljs-subst,
+.hljs-template-tag, .hljs-template-variable, .hljs-addition  { color: var(--dm-moss); }
+.hljs-regexp                                                 { color: var(--dm-teal); }
+.hljs-number, .hljs-symbol, .hljs-bullet                     { color: var(--dm-amber); }
+.hljs-built_in, .hljs-type, .hljs-class, .hljs-title.class_  { color: var(--dm-burnt-orange); }
+.hljs-title, .hljs-title.function_, .hljs-section            { color: var(--dm-sky); }
+.hljs-variable, .hljs-attr, .hljs-attribute,
+.hljs-params, .hljs-property                                 { color: var(--dm-wisteria); }
+.hljs-meta, .hljs-doctag                                     { color: var(--dm-periwinkle); }
+.hljs-selector-id                                            { color: var(--dm-amethyst); }
+.hljs-selector-class                                         { color: var(--dm-tan); }
+.hljs-selector-attr, .hljs-selector-pseudo                   { color: var(--dm-mauve); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong   { font-weight: 700; }
